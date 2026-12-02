@@ -18,7 +18,7 @@ module.exports = {
     t.ok((await p.locator('.hello h1').textContent()) === 'Hello.', 'Presentation c\'è');
     t.ok((await p.locator('.social').count()) === 20, 'nastro dei social');
     t.ok((await p.locator('.skill').count()) === 40, 'nastro delle skill');
-    t.ok((await p.locator('.job').count()) === 8, 'otto lavori');
+    t.ok((await p.locator('.job').count()) === 7, 'sette lavori');
     t.ok((await p.locator('.term').count()) === 2, 'due terminali');
     await t.foto('vscode');
 
