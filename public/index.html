@@ -1,43 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f1f1f">
+  <meta name="description" content="Joshua Dimaunahan, software developer. A portfolio that looks like VS Code.">
+  <title>VS Code Portfolio</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>VS Code Portfolio</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+<!-- Il portfolio stile VS Code: è già sotto l'intro, così l'uscita dell'intro è un passaggio diretto -->
+<div id="vscode" inert>
+  <header class="header">
+    <div class="header-left">
+      <a href="/" class="logo"><img src="/icons/png-fungo-icon.png" alt="Logo"></a>
+      <ul class="menu" id="menu"></ul>
+    </div>
+    <div class="header-center">
+      <span class="arrows">←&nbsp;&nbsp;→</span>
+      <div class="searchbar">⌕ dima-portfolio [SSH: dima@dima-portfolio]</div>
+    </div>
+    <div class="header-right">
+      <button data-toast="Notifications opened|info" aria-label="Notifications">🔔</button>
+      <button data-toast="User profile accessed|success" aria-label="Profile">👤</button>
+      <button data-toast="Downloads panel opened|info" aria-label="Downloads">⬇</button>
+      <button data-toast="Settings panel opened|info" aria-label="Settings">⚙</button>
+      <span class="sep"></span>
+      <button data-toast="Window minimized|warning" aria-label="Minimize">—</button>
+      <button data-toast="Window maximized|success" aria-label="Maximize">▢</button>
+      <button data-toast="Application closing...|error" aria-label="Close">✕</button>
+    </div>
+  </header>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+  <main class="main">
+    <div class="workspace">
+      <div class="editors">
+        <div class="col-left">
+          <!-- Presentation -->
+          <section class="panel">
+            <div class="tabs"><div class="tab active"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div><div class="tab"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div></div>
+            <div class="panel-body presentation scroll">
+              <div class="hello">
+                <h1 class="rise" style="--d:.2s">Hello.</h1>
+                <h2 class="rise" style="--d:.5s">I'm Joshua</h2>
+                <p class="rise" style="--d:.8s">I'm a software developer learner, based in Italy, Milan.<br>
+                  This is my portfolio and everything you see here is interactive.<br>
+                  Check out the code in this website, by clicking the icon in the header.</p>
+              </div>
+              <div class="quote">
+                <p>Making good questions and answers is the key of human progress, grateful on learning new things.</p>
+                <div class="signature"><img src="/icons/png-fungo-icon.png" alt="">Joshua Dimaunahan <span>- Software Engineer</span></div>
+              </div>
+            </div>
+          </section>
+          <!-- Contact -->
+          <section class="panel">
+            <div class="tabs"><div class="tab active"><img src="/icons/png-fungo-icon.png" alt="">AboutMe.tsx <em>U</em> <em>x</em></div><div class="tab"><img src="/icons/png-fungo-icon.png" alt="">ContactMe.tsx <em>U</em> <em>x</em></div></div>
+            <div class="panel-body contact">
+              <div class="contact-top">
+                <div class="contact-btn"><a class="reach" href="mailto:dimajosh1009@gmail.com">Reach me</a></div>
+                <p>I'm available in these platforms, you can contact me for any project or job opportunity.</p>
+              </div>
+              <div class="marquee mask-x"><div class="marquee-track" id="socials"></div></div>
+            </div>
+          </section>
+        </div>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+        <div class="col-right">
+          <!-- Skills -->
+          <section class="panel">
+            <div class="tabs"><div class="tab active"><img src="/icons/skill-icon.png" alt="">MySkills.tsx <em>U</em></div><div class="tab"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div><div class="tab"><img src="/icons/work-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div></div>
+            <div class="panel-body skills mask-x"><div class="marquee-track slow" id="skills"></div></div>
+          </section>
+          <!-- Work -->
+          <section class="panel">
+            <div class="tabs"><div class="tab active"><img src="/icons/react-icon.png" alt="">MyWork.tsx <em>U</em> <em>x</em></div><div class="tab"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div></div>
+            <div class="panel-body work scroll" id="work">
+              <nav class="work-nav" id="work-nav" aria-label="Works"></nav>
+              <div class="work-list" id="work-list"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Terminali -->
+      <section class="bottom">
+        <div class="bottom-bar">
+          <ul><li>PROBLEMS</li><li>OUTPUT</li><li>DEBUG CONSOLE</li><li class="on">TERMINAL</li><li>PORTS</li></ul>
+          <ul class="bottom-tools"><li><img src="/icons/png-fungo-icon.png" alt="">install-dima portfolio</li><li>＋ ⌄</li><li>⌃</li><li>✕</li></ul>
+        </div>
+        <div class="terminals">
+          <div class="term scroll" data-theme="a" data-intro="This is a simple terminal, I wanted to make it because part of my coding journey is thanks to linux and the terminal. I explored different OS and distros, my favorite one is Arch Linux you can see with neofetch. To see all the commands that you can use, type &quot;help&quot;"></div>
+          <div class="term scroll" data-theme="b" data-intro="I explored different technologies, I really appreciate learning and admiring creativity and curiosity. I also enjoy collaborating with others to solve complex problems and share knowledge."></div>
+          <div class="term-side"><div>install dima portfolio</div><div>node dima</div></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="explorer scroll">
+      <div class="explorer-title">EXPLORER</div>
+      <div id="tree"></div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <span class="ssh"><img src="/icons/png-fungo-icon.png" alt="">SSH: 192.168.1.100</span>
+      <span><img src="/icons/png-fungo-icon.png" alt="">master*</span>
+    </div>
+    <div class="footer-right"><span>div &gt; div</span><span>Spaces:2</span><span>UTF-8</span><span>LF</span><span>{}</span><span>HTML</span><span><img src="/icons/png-fungo-icon.png" alt="">Prettier</span></div>
+  </footer>
+</div>
+
+<!-- Intro: desktop macOS, il mouse apre il terminale, "code ." e la finestra diventa VS Code -->
+<section id="desktop" aria-label="Intro">
+  <div class="menubar"><span>🍎 &nbsp;Finder</span><span id="clock"></span></div>
+  <div id="desktop-icons"></div>
+  <div class="welcome">Welcome to Dima's Portfolio</div>
+  <div class="dock">
+    <div class="dock-app blue">📁</div>
+    <div class="dock-app" id="dock-terminal">💻</div>
+    <div class="dock-app rainbow">🌐</div>
+    <div class="dock-app blue"><img src="/favicon.ico" alt=""></div>
+  </div>
+  <div class="mac-terminal" id="mac-terminal">
+    <div class="mac-terminal-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>Terminal</span></div>
+    <div class="mac-terminal-body">
+      <div><span class="prompt-ssh">dima@macbook-pro:~/portfolio$</span> <span id="typed"></span><span class="cursor-block"></span></div>
+      <div class="opening">Opening VSCode...</div>
+    </div>
+  </div>
+  <svg id="fake-mouse" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l7.5 13.5L13 14l3.5-3.5L3 3z" fill="white" stroke="black"/></svg>
+  <button class="skip" id="skip">Skip intro ➔</button>
+</section>
+
+<div id="toast" role="status" hidden></div>
+</body>
 </html>
