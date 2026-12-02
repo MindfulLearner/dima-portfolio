@@ -6,12 +6,12 @@ module.exports = {
   async prova(t) {
     const p = t.page, errori = [];
     p.on('console', m => { if (m.type() === 'error') errori.push(m.text()); });
-    await t.vai('/#work/dimanet.md');
+    await t.vai('/');
     await p.waitForSelector('#desktop', { state: 'detached', timeout: 8000 });
     await p.waitForTimeout(800);
     const font = await p.evaluate(() => document.fonts.check('16px Quicksand'));
     t.ok(errori.length === 0, 'nessun errore in console ' + errori.join(' | ').slice(0, 300));
     t.ok(font, 'font Quicksand caricato');
-    t.ok((await p.locator('h1').textContent()) === 'DimaNet', 'link diretto #work/dimanet.md');
+    t.ok((await p.locator('.hello h1').textContent()) === 'Hello.', 'pagina caricata');
   },
 };

@@ -3,92 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#181818">
+  <meta name="theme-color" content="#1f1f1f">
   <meta name="description" content="Joshua Dimaunahan, software developer. A portfolio that looks like VS Code.">
-  <title>Joshua Dimaunahan · Portfolio</title>
+  <title>VS Code Portfolio</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/logo192.png">
   <link rel="manifest" href="/manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
 
-<!-- VS Code: c'è subito sotto l'intro, così l'uscita dell'intro è un passaggio diretto -->
-<div id="vscode" class="app" inert>
-  <header class="titlebar">
-    <div class="tb-left">
-      <img class="logo" src="/icons/png-fungo-icon.png" alt="">
-      <nav class="menu" id="menu" aria-label="Menu"></nav>
+<!-- Il portfolio stile VS Code: è già sotto l'intro, così l'uscita dell'intro è un passaggio diretto -->
+<div id="vscode" inert>
+  <header class="header">
+    <div class="header-left">
+      <a href="/" class="logo"><img src="/icons/png-fungo-icon.png" alt="Logo"></a>
+      <ul class="menu" id="menu"></ul>
     </div>
-    <button class="command" id="command-btn" title="Go to file (Ctrl+P)">
-      <span class="search-ico">⌕</span> dima-portfolio <kbd>Ctrl P</kbd>
-    </button>
-    <div class="tb-right"><a class="tb-link" href="https://github.com/MindfulLearner/dima-portfolio" target="_blank" rel="noopener noreferrer">★ Star on GitHub</a></div>
+    <div class="header-center">
+      <span class="arrows">←&nbsp;&nbsp;→</span>
+      <div class="searchbar">⌕ dima-portfolio [SSH: dima@dima-portfolio]</div>
+    </div>
+    <div class="header-right">
+      <button data-toast="Notifications opened|info" aria-label="Notifications">🔔</button>
+      <button data-toast="User profile accessed|success" aria-label="Profile">👤</button>
+      <button data-toast="Downloads panel opened|info" aria-label="Downloads">⬇</button>
+      <button data-toast="Settings panel opened|info" aria-label="Settings">⚙</button>
+      <span class="sep"></span>
+      <button data-toast="Window minimized|warning" aria-label="Minimize">—</button>
+      <button data-toast="Window maximized|success" aria-label="Maximize">▢</button>
+      <button data-toast="Application closing...|error" aria-label="Close">✕</button>
+    </div>
   </header>
 
-  <div class="body">
-    <nav class="activity" aria-label="Activity bar">
-      <button class="act on" id="act-explorer" title="Explorer (Ctrl+B)" aria-pressed="true">
-        <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M14 3v6h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      </button>
-      <button class="act" id="act-terminal" title="Terminal (Ctrl+`)" aria-pressed="true">
-        <svg viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 18h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <a class="act" href="https://github.com/MindfulLearner" target="_blank" rel="noopener noreferrer" title="GitHub">
-        <span class="mask" style="--icon:url('/svgIcons/github-svg.svg')"></span>
-      </a>
-      <a class="act" href="mailto:dimajosh1009@gmail.com" title="Email me">
-        <span class="mask" style="--icon:url('/svgIcons/gmail-svg.svg')"></span>
-      </a>
-    </nav>
-
-    <aside class="sidebar" id="sidebar">
-      <div class="side-title">EXPLORER</div>
-      <div class="side-section">▾ DIMA-PORTFOLIO</div>
-      <div id="tree" role="tree"></div>
-    </aside>
-
-    <section class="editor-area">
-      <div class="tabbar" id="tabbar" role="tablist"></div>
-      <div class="breadcrumbs" id="crumbs"></div>
-      <div class="editor scroll" id="editor" tabindex="-1"></div>
-
-      <section class="panel" id="panel">
-        <div class="panel-bar">
-          <span class="panel-tab">TERMINAL</span>
-          <span class="panel-hint">type <b>help</b></span>
-          <button class="panel-x" id="panel-close" title="Close panel">✕</button>
+  <main class="main">
+    <div class="workspace">
+      <div class="editors">
+        <div class="col-left">
+          <!-- Presentation -->
+          <section class="panel">
+            <div class="tabs"><div class="tab active"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div><div class="tab"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div></div>
+            <div class="panel-body presentation scroll">
+              <div class="hello">
+                <h1 class="rise" style="--d:.2s">Hello.</h1>
+                <h2 class="rise" style="--d:.5s">I'm Joshua</h2>
+                <p class="rise" style="--d:.8s">I'm a software developer learner, based in Italy, Milan.<br>
+                  This is my portfolio and everything you see here is interactive.<br>
+                  Check out the code in this website, by clicking the icon in the header.</p>
+              </div>
+              <div class="quote">
+                <p>Making good questions and answers is the key of human progress, grateful on learning new things.</p>
+                <div class="signature"><img src="/icons/png-fungo-icon.png" alt="">Joshua Dimaunahan <span>- Software Engineer</span></div>
+              </div>
+            </div>
+          </section>
+          <!-- Contact -->
+          <section class="panel">
+            <div class="tabs"><div class="tab active"><img src="/icons/png-fungo-icon.png" alt="">AboutMe.tsx <em>U</em> <em>x</em></div><div class="tab"><img src="/icons/png-fungo-icon.png" alt="">ContactMe.tsx <em>U</em> <em>x</em></div></div>
+            <div class="panel-body contact">
+              <div class="contact-top">
+                <div class="contact-btn"><a class="reach" href="mailto:dimajosh1009@gmail.com">Reach me</a></div>
+                <p>I'm available in these platforms, you can contact me for any project or job opportunity.</p>
+              </div>
+              <div class="marquee mask-x"><div class="marquee-track" id="socials"></div></div>
+            </div>
+          </section>
         </div>
-        <div class="term scroll" id="term"></div>
-      </section>
-    </section>
-  </div>
 
-  <footer class="statusbar">
-    <span class="sb-remote">⟩⟨ dima-portfolio</span>
-    <span>⎇ master</span>
-    <span class="sb-grow"></span>
-    <span id="sb-file">Markdown</span>
-    <span>UTF-8</span>
-    <span>Milan, Italy</span>
+        <div class="col-right">
+          <!-- Skills -->
+          <section class="panel">
+            <div class="tabs"><div class="tab active"><img src="/icons/skill-icon.png" alt="">MySkills.tsx <em>U</em></div><div class="tab"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div><div class="tab"><img src="/icons/work-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div></div>
+            <div class="panel-body skills mask-x"><div class="marquee-track slow" id="skills"></div></div>
+          </section>
+          <!-- Work -->
+          <section class="panel">
+            <div class="tabs"><div class="tab active"><img src="/icons/react-icon.png" alt="">MyWork.tsx <em>U</em> <em>x</em></div><div class="tab"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div></div>
+            <div class="panel-body work scroll" id="work">
+              <nav class="work-nav" id="work-nav" aria-label="Works"></nav>
+              <div class="work-list" id="work-list"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Terminali -->
+      <section class="bottom">
+        <div class="bottom-bar">
+          <ul><li>PROBLEMS</li><li>OUTPUT</li><li>DEBUG CONSOLE</li><li class="on">TERMINAL</li><li>PORTS</li></ul>
+          <ul class="bottom-tools"><li><img src="/icons/png-fungo-icon.png" alt="">install-dima portfolio</li><li>＋ ⌄</li><li>⌃</li><li>✕</li></ul>
+        </div>
+        <div class="terminals">
+          <div class="term scroll" data-theme="a" data-intro="This is a simple terminal, I wanted to make it because part of my coding journey is thanks to linux and the terminal. I explored different OS and distros, my favorite one is Arch Linux you can see with neofetch. To see all the commands that you can use, type &quot;help&quot;"></div>
+          <div class="term scroll" data-theme="b" data-intro="I explored different technologies, I really appreciate learning and admiring creativity and curiosity. I also enjoy collaborating with others to solve complex problems and share knowledge."></div>
+          <div class="term-side"><div>install dima portfolio</div><div>node dima</div></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="explorer scroll">
+      <div class="explorer-title">EXPLORER</div>
+      <div id="tree"></div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <span class="ssh"><img src="/icons/png-fungo-icon.png" alt="">SSH: 192.168.1.100</span>
+      <span><img src="/icons/png-fungo-icon.png" alt="">master*</span>
+    </div>
+    <div class="footer-right"><span>div &gt; div</span><span>Spaces:2</span><span>UTF-8</span><span>LF</span><span>{}</span><span>HTML</span><span><img src="/icons/png-fungo-icon.png" alt="">Prettier</span></div>
   </footer>
 </div>
 
-<!-- Palette "vai al file" (Ctrl+P) -->
-<div class="palette" id="palette" hidden>
-  <div class="palette-box">
-    <input id="palette-input" placeholder="Search files by name" autocomplete="off" spellcheck="false" aria-label="Search files">
-    <div id="palette-list" role="listbox"></div>
-  </div>
-</div>
-
-<!-- Intro: desktop macOS finto, si apre il terminale, "code ." e la finestra diventa VS Code -->
+<!-- Intro: desktop macOS, il mouse apre il terminale, "code ." e la finestra diventa VS Code -->
 <section id="desktop" aria-label="Intro">
   <div class="menubar"><span>🍎 &nbsp;Finder</span><span id="clock"></span></div>
+  <div id="desktop-icons"></div>
   <div class="welcome">Welcome to Dima's Portfolio</div>
   <div class="dock">
     <div class="dock-app blue">📁</div>
@@ -100,7 +135,7 @@
     <div class="mac-terminal-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>Terminal</span></div>
     <div class="mac-terminal-body">
       <div><span class="prompt-ssh">dima@macbook-pro:~/portfolio$</span> <span id="typed"></span><span class="cursor-block"></span></div>
-      <div id="opening" class="opening">Opening VS Code...</div>
+      <div class="opening">Opening VSCode...</div>
     </div>
   </div>
   <svg id="fake-mouse" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l7.5 13.5L13 14l3.5-3.5L3 3z" fill="white" stroke="black"/></svg>
