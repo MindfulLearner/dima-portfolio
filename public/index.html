@@ -1,43 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181818">
+  <meta name="description" content="Joshua Dimaunahan, software developer. A portfolio that looks like VS Code.">
+  <title>Joshua Dimaunahan · Portfolio</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/logo192.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>VS Code Portfolio</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+<!-- VS Code: c'è subito sotto l'intro, così l'uscita dell'intro è un passaggio diretto -->
+<div id="vscode" class="app" inert>
+  <header class="titlebar">
+    <div class="tb-left">
+      <img class="logo" src="/icons/png-fungo-icon.png" alt="">
+      <nav class="menu" id="menu" aria-label="Menu"></nav>
+    </div>
+    <button class="command" id="command-btn" title="Go to file (Ctrl+P)">
+      <span class="search-ico">⌕</span> dima-portfolio <kbd>Ctrl P</kbd>
+    </button>
+    <div class="tb-right"><a class="tb-link" href="https://github.com/MindfulLearner/dima-portfolio" target="_blank" rel="noopener noreferrer">★ Star on GitHub</a></div>
+  </header>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+  <div class="body">
+    <nav class="activity" aria-label="Activity bar">
+      <button class="act on" id="act-explorer" title="Explorer (Ctrl+B)" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M14 3v6h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="act" id="act-terminal" title="Terminal (Ctrl+`)" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 18h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="act" href="https://github.com/MindfulLearner" target="_blank" rel="noopener noreferrer" title="GitHub">
+        <span class="mask" style="--icon:url('/svgIcons/github-svg.svg')"></span>
+      </a>
+      <a class="act" href="mailto:dimajosh1009@gmail.com" title="Email me">
+        <span class="mask" style="--icon:url('/svgIcons/gmail-svg.svg')"></span>
+      </a>
+    </nav>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
+    <aside class="sidebar" id="sidebar">
+      <div class="side-title">EXPLORER</div>
+      <div class="side-section">▾ DIMA-PORTFOLIO</div>
+      <div id="tree" role="tree"></div>
+    </aside>
+
+    <section class="editor-area">
+      <div class="tabbar" id="tabbar" role="tablist"></div>
+      <div class="breadcrumbs" id="crumbs"></div>
+      <div class="editor scroll" id="editor" tabindex="-1"></div>
+
+      <section class="panel" id="panel">
+        <div class="panel-bar">
+          <span class="panel-tab">TERMINAL</span>
+          <span class="panel-hint">type <b>help</b></span>
+          <button class="panel-x" id="panel-close" title="Close panel">✕</button>
+        </div>
+        <div class="term scroll" id="term"></div>
+      </section>
+    </section>
+  </div>
+
+  <footer class="statusbar">
+    <span class="sb-remote">⟩⟨ dima-portfolio</span>
+    <span>⎇ master</span>
+    <span class="sb-grow"></span>
+    <span id="sb-file">Markdown</span>
+    <span>UTF-8</span>
+    <span>Milan, Italy</span>
+  </footer>
+</div>
+
+<!-- Palette "vai al file" (Ctrl+P) -->
+<div class="palette" id="palette" hidden>
+  <div class="palette-box">
+    <input id="palette-input" placeholder="Search files by name" autocomplete="off" spellcheck="false" aria-label="Search files">
+    <div id="palette-list" role="listbox"></div>
+  </div>
+</div>
+
+<!-- Intro: desktop macOS finto, si apre il terminale, "code ." e la finestra diventa VS Code -->
+<section id="desktop" aria-label="Intro">
+  <div class="menubar"><span>🍎 &nbsp;Finder</span><span id="clock"></span></div>
+  <div class="welcome">Welcome to Dima's Portfolio</div>
+  <div class="dock">
+    <div class="dock-app blue">📁</div>
+    <div class="dock-app" id="dock-terminal">💻</div>
+    <div class="dock-app rainbow">🌐</div>
+    <div class="dock-app blue"><img src="/favicon.ico" alt=""></div>
+  </div>
+  <div class="mac-terminal" id="mac-terminal">
+    <div class="mac-terminal-bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>Terminal</span></div>
+    <div class="mac-terminal-body">
+      <div><span class="prompt-ssh">dima@macbook-pro:~/portfolio$</span> <span id="typed"></span><span class="cursor-block"></span></div>
+      <div id="opening" class="opening">Opening VS Code...</div>
+    </div>
+  </div>
+  <svg id="fake-mouse" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l7.5 13.5L13 14l3.5-3.5L3 3z" fill="white" stroke="black"/></svg>
+  <button class="skip" id="skip">Skip intro ➔</button>
+</section>
+
+<div id="toast" role="status" hidden></div>
+</body>
 </html>

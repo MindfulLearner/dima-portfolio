@@ -1,11 +1,39 @@
 # Dima Portfolio - Interactive Developer Portfolio
 
-## [How I Made Open Source PRs Without Logging In! Watch Now](https://youtu.be/jAPsogc6pxU)
+A portfolio that looks like VS Code: explorer, tabs, `Ctrl+P` and a small terminal (`help`, `neofetch`, `open <file>`).
+
+**Live:** https://dima-portfolio.vercel.app/
+
+## Stack
+
+Plain **HTML + CSS + JavaScript**. No framework, no `npm install`, no build step, so no dependencies to keep patched.
+
+```
+public/
+  index.html   the page
+  style.css    all the styles
+  app.js       data (works, skills, socials) + editor + terminal
+  icons/ lombnb/ prometheusmaterial/ ...   images
+vercel.json    serves public/ as is, with security headers (CSP)
+tests/         browser checks (Playwright, run with `pw prova tests/`)
+```
+
+Run it locally:
+
+```bash
+python3 -m http.server 5190 -d public
+# open http://localhost:5190
+```
+
+To change the content, edit the arrays at the top of `public/app.js`.
+
+## 🗄️ Archived: the No-Login GitHub PR Contribution System
+
+Until December 2026 the site had a `git commit -m "email"` command that opened a real PR on this repo
+through an AWS Lambda. It was fun, but it filled the repo with hundreds of `contribution-*` branches
+and kept a write token behind a public endpoint, so it is switched off. The video and the docs stay as history.
+
 [![Watch the video](https://img.youtube.com/vi/jAPsogc6pxU/maxresdefault.jpg)](https://youtu.be/jAPsogc6pxU)
-
-Try My No-Login GitHub PR Contribution System
-
-Check the issue to see how i implemented it
 
 [Issue #49 - Implementation Details](https://github.com/MindfulLearner/dima-portfolio/issues/49)
 
