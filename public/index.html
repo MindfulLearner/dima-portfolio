@@ -21,7 +21,7 @@
 <div id="vscode" inert>
   <header class="header">
     <div class="header-left">
-      <a href="/" class="logo"><img src="/icons/png-fungo-icon.png" alt="Logo"></a>
+      <a href="https://github.com/MindfulLearner/dima-portfolio" target="_blank" rel="noopener noreferrer" class="logo" title="Source code on GitHub"><img src="/icons/png-fungo-icon.png" alt="Source code"></a>
       <ul class="menu" id="menu"></ul>
     </div>
     <div class="header-center">
@@ -30,7 +30,7 @@
     </div>
     <div class="header-right">
       <button data-toast="Notifications opened|info" aria-label="Notifications">🔔</button>
-      <button data-toast="User profile accessed|success" aria-label="Profile">👤</button>
+      <button data-go="contact" aria-label="Contact me" title="Contact me">👤</button>
       <button data-toast="Downloads panel opened|info" aria-label="Downloads">⬇</button>
       <button data-toast="Settings panel opened|info" aria-label="Settings">⚙</button>
       <span class="sep"></span>
@@ -45,8 +45,8 @@
       <div class="editors">
         <div class="col-left">
           <!-- Presentation -->
-          <section class="panel">
-            <div class="tabs"><div class="tab active"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div><div class="tab"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div></div>
+          <section class="panel" id="panel-presentation">
+            <div class="tabs"><div class="tab active"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div><div class="tab" data-go="skills" role="button" tabindex="0" title="Go to MySkills.tsx"><img src="/icons/skill-icon.png" alt="">MySkills.tsx <em>U</em> <em>x</em></div></div>
             <div class="panel-body presentation scroll">
               <div class="hello">
                 <h1 class="rise" style="--d:.2s">Hello.</h1>
@@ -62,8 +62,8 @@
             </div>
           </section>
           <!-- Contact -->
-          <section class="panel">
-            <div class="tabs"><div class="tab active"><img src="/icons/png-fungo-icon.png" alt="">AboutMe.tsx <em>U</em> <em>x</em></div><div class="tab"><img src="/icons/png-fungo-icon.png" alt="">ContactMe.tsx <em>U</em> <em>x</em></div></div>
+          <section class="panel" id="panel-contact">
+            <div class="tabs"><div class="tab active"><img src="/icons/png-fungo-icon.png" alt="">ContactMe.tsx <em>U</em> <em>x</em></div><div class="tab" data-go="presentation" role="button" tabindex="0" title="Go to AboutMe.tsx"><img src="/icons/png-fungo-icon.png" alt="">AboutMe.tsx <em>U</em> <em>x</em></div></div>
             <div class="panel-body contact">
               <div class="contact-top">
                 <div class="contact-btn"><a class="reach" href="mailto:dimajosh1009@gmail.com">Reach me</a></div>
@@ -76,13 +76,13 @@
 
         <div class="col-right">
           <!-- Skills -->
-          <section class="panel">
-            <div class="tabs"><div class="tab active"><img src="/icons/skill-icon.png" alt="">MySkills.tsx <em>U</em></div><div class="tab"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div><div class="tab"><img src="/icons/work-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div></div>
+          <section class="panel" id="panel-skills">
+            <div class="tabs"><div class="tab active"><img src="/icons/skill-icon.png" alt="">MySkills.tsx <em>U</em> <em>x</em></div><div class="tab" data-go="presentation" role="button" tabindex="0" title="Go to Presentation.tsx"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div><div class="tab" data-go="work" role="button" tabindex="0" title="Go to MyWork.tsx"><img src="/icons/work-icon.png" alt="">MyWork.tsx <em>U</em> <em>x</em></div></div>
             <div class="panel-body skills mask-x"><div class="marquee-track slow" id="skills"></div></div>
           </section>
           <!-- Work -->
-          <section class="panel">
-            <div class="tabs"><div class="tab active"><img src="/icons/react-icon.png" alt="">MyWork.tsx <em>U</em> <em>x</em></div><div class="tab"><img src="/icons/png-fungo-icon.png" alt="">Presentation.tsx <em>U</em> <em>x</em></div></div>
+          <section class="panel" id="panel-work">
+            <div class="tabs"><div class="tab active"><img src="/icons/react-icon.png" alt="">MyWork.tsx <em>U</em> <em>x</em></div><div class="tab" data-go="contact" role="button" tabindex="0" title="Go to ContactMe.tsx"><img src="/icons/png-fungo-icon.png" alt="">ContactMe.tsx <em>U</em> <em>x</em></div></div>
             <div class="panel-body work scroll" id="work">
               <nav class="work-nav" id="work-nav" aria-label="Works"></nav>
               <div class="work-list" id="work-list"></div>

@@ -26,47 +26,45 @@ const TAG_COLORS = ["teal", "blue", "yellow", "purple", "pink", "gray", "indigo"
 
 const WORKS = [
   { title: "LombBnB", role: "Full Stack Developer", year: "2024", description: "Project Manager", icon: "/lombnb/logo.png",
-    link: "https://github.com/project-bnb/project-bnb-reports", button: "Link to Github Doc(ITA)", color: "#fed7aa",
-    images: ["/lombnb/primo.png", "/lombnb/secondo.png", "/lombnb/terzo.png", "/lombnb/quarto.png"], tags: [] },
+    link: "https://github.com/project-bnb/project-bnb-reports", button: "Link to Github Doc(ITA)", color: "#fed7aa", tags: [] },
   { title: "Svgestor", role: "Self-taught", year: "2024", description: "React Library", icon: "/svgestormaterial/svgestor-icon.png",
     link: "https://github.com/MindfulLearner/svgestor", button: "Link to Github Doc(ENG)", color: "#c084fc",
-    images: ["/svgestormaterial/SVG-iconexampl.png", "/svgestormaterial/logofull.png"],
     tags: ["Tailwind", "React", "SVGO", "Library", "Nodejs", "Figma", "Learning", "OpenSource"] },
   { title: "Prometheus", role: "Self-taught", year: "2024", description: "Full Stack Developer", icon: "/prometheusmaterial/icon.svg",
     link: "https://github.com/prometheus-coding", button: "Link to Organization Github", color: "#60a5fa",
-    images: ["/prometheusmaterial/Header.jpeg", "/prometheusmaterial/workwithus.jpeg"],
     tags: ["Tailwind", "React", "HTML", "CSS", "Figma", "Git", "Teamwork"] },
   { title: "DimaNet", role: "Self-taught", year: "2024", description: "Server Infrastructure", icon: "/icons/proxmox-icon.png",
     link: "https://github.com/MindfulLearner/dimaNet-homeLabServer", button: "Link to Documentation(IT)", color: "#fb923c",
-    images: ["/proxmoxmaterial/Grub.png", "/proxmoxmaterial/archlinuxdesk.png", "/proxmoxmaterial/Server.png",
-      "/proxmoxmaterial/VerticalScaling.png", "/proxmoxmaterial/VMARCH.png", "/proxmoxmaterial/distrocont.png"],
     tags: ["Linux", "Nvim", "Docker", "Pentesting", "Proxmox", "ArchLinux", "Self-hosting", "NAS", "Learning"] },
   { title: "DimaFolio", role: "Self-taught", year: "2024", description: "Portfolio", icon: "/icons/react-icon.png",
     link: "https://github.com/MindfulLearner/dima-portfolio", button: "View the project!", color: "#3b82f6",
-    images: ["/dimafoliomaterial/asd.png", "/dimafoliomaterial/port.png"],
     tags: ["HTML", "CSS", "JavaScript", "Git", "Figma"] },
-  { title: "Boolean", role: "Course", year: "2024", description: "Full Stack Developer", icon: "/icons/boolean-icon.png",
-    link: "https://github.com/MindfulLearner/php-oop-2", button: "Link to my favorite project!", color: "#22c55e",
-    images: ["/booleanmaterial/dropbox.png", "/booleanmaterial/layout.png", "/booleanmaterial/laravel1.png",
-      "/booleanmaterial/dropbox1.png", "/booleanmaterial/laravel2.png", "/booleanmaterial/mysql1.png"],
-    tags: ["Tailwind", "React", "HTML", "CSS", "Figma", "Git", "Teamwork"] },
   { title: "Unieuro", role: "Employer", year: "2024", description: "Manager", icon: "/icons/unieuro-icon.png",
-    link: "https://www.unieuro.it/online/", button: "Unieuro Website Shop!", color: "#f97316",
-    images: ["/unieuromaterial/Unieuro-nuova-sede-e1637591871788.jpg", "/unieuromaterial/uneiruorinasce.jpeg"], tags: SOFT },
+    link: "https://www.unieuro.it/online/", button: "Unieuro Website Shop!", color: "#f97316", tags: SOFT },
   { title: "McDonald", role: "Jolly", year: "2024", description: "Crew Member", icon: "/icons/mcdonald-icon.png",
-    link: "https://www.mcdonalds.it/", button: "McDonald's Website", color: "#facc15",
-    images: ["/macdonaldmaterial/greendon.jpg", "/macdonaldmaterial/mcpata.jpg"], tags: SOFT },
+    link: "https://www.mcdonalds.it/", button: "McDonald's Website", color: "#facc15", tags: SOFT },
 ];
 
+// Menu in alto: stesse voci di VS Code, ma ognuna fa qualcosa di vero nel portfolio
+const readOnly = () => toast("This editor is read-only: it's a portfolio 🙂", "info");
 const MENU = {
-  file: ["New File", "Open File...", "Open Folder...", "Save", "Save As...", "Save All", "Close", "Exit"],
-  edit: ["Undo", "Redo", "Cut", "Copy", "Paste", "Find", "Replace", "Find in Files"],
-  select: ["Select All", "Expand Selection", "Shrink Selection", "Select Line", "Select Word"],
-  view: ["Command Palette...", "Open View...", "Appearance", "Editor Layout", "Explorer", "Search", "Terminal"],
-  go: ["Go to File...", "Go to Symbol...", "Go to Line...", "Go Back", "Go Forward"],
-  run: ["Start Debugging", "Run Without Debugging", "Stop", "Restart", "Add Configuration..."],
-  terminal: ["New Terminal", "Split Terminal", "Kill Terminal", "Clear", "Select All"],
-  help: ["Welcome", "Show All Commands", "Documentation", "Keyboard Shortcuts Reference", "About"],
+  file: [["New File", readOnly], ["Open File...", () => openUrl(REPO + "public/app.js")], ["Open Folder...", () => openUrl(REPO.replace("/blob/", "/tree/") + "public")],
+    ["Save", () => toast("Saved ✓", "success")], ["Save As...", readOnly], ["Save All", () => toast("Saved ✓", "success")],
+    ["Close", () => toast("Window closing... just kidding", "warning")], ["Exit", () => toast("Application closing...", "error")]],
+  edit: ["Undo", "Redo", "Cut", "Copy", "Paste", "Find", "Replace", "Find in Files"].map(l => [l, readOnly]),
+  select: ["Select All", "Expand Selection", "Shrink Selection", "Select Line", "Select Word"].map(l => [l, readOnly]),
+  view: [["Command Palette...", () => runInTerminal("help")], ["Explorer", () => goTo("explorer")],
+    ["Terminal", () => terminals[0].focus()], ["Search", () => runInTerminal("ls")]],
+  go: [["Presentation", () => goTo("presentation")], ["Skills", () => goTo("skills")], ["Contact", () => goTo("contact")],
+    ...WORKS.map((w, i) => [w.title, () => goToWork(i)])],
+  run: [["Start Debugging", () => runInTerminal("neofetch")], ["Run Without Debugging", () => runInTerminal("diceroll")],
+    ["Stop", () => toast("Nothing is running", "warning")], ["Restart", () => location.reload()]],
+  terminal: [["New Terminal", () => terminals[0].focus()], ["Split Terminal", () => terminals[1].focus()],
+    ["Kill Terminal", () => terminals.forEach(t => t.clear())], ["Clear", () => terminals.forEach(t => t.clear())]],
+  help: [["Welcome", () => goTo("presentation")], ["Show All Commands", () => runInTerminal("help")],
+    ["Documentation", () => openUrl("https://github.com/MindfulLearner/dima-portfolio#readme")],
+    ["Keyboard Shortcuts Reference", () => toast("Terminal: ↑ ↓ history, Tab completes, Esc skips the intro", "info")],
+    ["About", () => runInTerminal("credits")]],
 };
 
 // L'explorer mostra i file veri del sito: cliccando un file di codice si apre il sorgente su GitHub
@@ -75,7 +73,8 @@ const TREE = { name: "public", open: true, children: [
   { name: "index.html", status: "m" }, { name: "style.css", status: "n" }, { name: "app.js", status: "n" },
   { name: "icons", children: SKILLS.map(([, png]) => ({ name: png })) },
   { name: "svgIcons", children: SOCIALS.map(s => ({ name: s.icon.split("/").pop() })) },
-  { name: "lombnb", children: [] }, { name: "prometheusmaterial", children: [] }, { name: "proxmoxmaterial", children: [] },
+  { name: "lombnb", children: [{ name: "logo.png" }] }, { name: "prometheusmaterial", children: [{ name: "icon.svg" }] },
+  { name: "svgestormaterial", children: [{ name: "svgestor-icon.png" }] },
   { name: "manifest.json" }, { name: "robots.txt" }, { name: "favicon.ico" },
 ] };
 
@@ -142,8 +141,28 @@ function startVSCode() {
   buildSkills();
   buildWork();
   buildTree($("#tree"), TREE, "public");
-  document.querySelectorAll(".term").forEach(makeTerminal);
+  document.querySelectorAll(".term").forEach(t => terminals.push(makeTerminal(t)));
+  // tab non attive e icona profilo: portano al pannello giusto
+  document.querySelectorAll("[data-go]").forEach(b => {
+    b.addEventListener("click", () => goTo(b.dataset.go));
+    b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goTo(b.dataset.go); } });
+  });
   document.querySelectorAll("[data-toast]").forEach(b => b.addEventListener("click", () => toast(...b.dataset.toast.split("|"))));
+}
+
+const terminals = [];
+const openUrl = url => window.open(url, "_blank", "noopener");
+const runInTerminal = cmd => terminals[0].run(cmd);
+
+// porta a un pannello: sul computer lo fa lampeggiare, sul telefono ci scorre
+function goTo(name) {
+  const panel = name === "explorer" ? $(".explorer") : $(`#panel-${name}`);
+  if (!panel) return;
+  if (matchMedia("(max-width: 820px)").matches) panel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  panel.classList.remove("flash");
+  void panel.offsetWidth;            // riparte l'animazione anche se si clicca due volte
+  panel.classList.add("flash");
+  setTimeout(() => panel.classList.remove("flash"), 900);
 }
 
 function buildMenu() {
@@ -154,7 +173,8 @@ function buildMenu() {
     const btn = el("button", { class: "menu-title",
       onclick: e => { e.stopPropagation(); const was = li.classList.contains("open"); closeAll(); if (!was) li.classList.add("open"); },
       onmouseenter: () => { if (menu.querySelector("li.open") && !li.classList.contains("open")) { closeAll(); li.classList.add("open"); } } }, title);
-    li.append(btn, el("div", { class: "dropdown" }, items.map(i => el("div", {}, i))));
+    li.append(btn, el("div", { class: "dropdown", role: "menu" }, items.map(([label, fn]) =>
+      el("button", { role: "menuitem", onclick: e => { e.stopPropagation(); closeAll(); fn(); } }, label))));
     menu.append(li);
   }
   document.addEventListener("click", closeAll);
@@ -177,33 +197,47 @@ function buildSkills() {
   }
 }
 
+let goToWork = () => {};
+
 function buildWork() {
   const nav = $("#work-nav"), list = $("#work-list"), box = $("#work"), sections = [];
+  const highlight = i => {
+    const all = nav.querySelectorAll("button");
+    all.forEach((b, k) => b.classList.toggle("on", k === i));
+    // sul telefono la barra dei lavori scorre in orizzontale: porta in vista quello attivo
+    if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: all[i].offsetLeft - 16, behavior: reduceMotion ? "auto" : "smooth" });
+  };
   WORKS.forEach((w, i) => {
     const sec = el("article", { class: "job" },
       el("div", { class: "job-head" },
         el("img", { src: w.icon, alt: `${w.title} logo` }),
         el("div", { class: "job-text" }, el("div", { class: "job-meta" }, el("span", {}, w.role), el("span", {}, w.year)), el("h3", {}, w.title), el("div", {}, w.description)),
         el("a", { class: "job-btn", href: w.link, target: "_blank", rel: "noopener noreferrer", style: `background:${w.color}` }, w.button)),
-      el("div", { class: "job-images" }, w.images.map(src => el("button", { class: "shot", onclick: () => zoom(src, w.title) }, el("img", { src, alt: w.title, loading: "lazy" })))),
       w.tags.length ? el("div", { class: "tags" }, w.tags.map((t, k) => el("span", { class: `tag-${TAG_COLORS[(k + i) % TAG_COLORS.length]}` }, t))) : null);
     sections.push(sec);
     list.append(sec);
-    nav.append(el("button", { class: i ? "" : "on", onclick: () => box.scrollTo({ top: sec.offsetTop - list.offsetTop, behavior: reduceMotion ? "auto" : "smooth" }) }, w.title));
+    nav.append(el("button", { class: i ? "" : "on", onclick: () => goToWork(i) }, w.title));
   });
-  // il nome nel menu laterale segue la sezione che si sta guardando
-  box.addEventListener("scroll", () => {
-    const y = box.scrollTop + 80;
-    let cur = 0;
-    sections.forEach((s, k) => { if (s.offsetTop - list.offsetTop <= y) cur = k; });
-    nav.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === cur));
-  }, { passive: true });
-}
 
-function zoom(src, alt) {
-  const box = el("div", { class: "zoom", role: "dialog", "aria-label": alt, onclick: () => box.remove() }, el("img", { src, alt }));
-  document.body.append(box);
-  addEventListener("keydown", e => { if (e.key === "Escape") box.remove(); }, { once: true });
+  // menu laterale, menu "go" e comando "work" usano tutti questa funzione
+  let locked = null;
+  goToWork = i => {
+    goTo("work");
+    highlight(i);                    // subito quello giusto, senza passare per gli altri
+    clearTimeout(locked);
+    locked = setTimeout(() => (locked = null), reduceMotion ? 50 : 1000);
+    box.scrollTo({ top: sections[i].offsetTop - list.offsetTop, behavior: reduceMotion ? "auto" : "smooth" });
+  };
+  box.addEventListener("scrollend", () => { clearTimeout(locked); locked = null; });
+
+  // scrollando a mano, il nome evidenziato segue la sezione in vista (in fondo: l'ultima)
+  box.addEventListener("scroll", () => {
+    if (locked) return;
+    const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 4;
+    let cur = 0;
+    sections.forEach((sec, k) => { if (sec.offsetTop - list.offsetTop <= box.scrollTop + 80) cur = k; });
+    highlight(atBottom ? sections.length - 1 : cur);
+  }, { passive: true });
 }
 
 function buildTree(container, node, path, depth = 0) {
@@ -225,7 +259,8 @@ function buildTree(container, node, path, depth = 0) {
     row.addEventListener("click", () => {
       document.querySelectorAll(".tree-row.sel").forEach(r => r.classList.remove("sel"));
       row.classList.add("sel");
-      if (/\.(html|css|js|json|txt)$/.test(node.name)) window.open(REPO + path, "_blank", "noopener");
+      // il codice si apre su GitHub, immagini e icone si aprono così come sono
+      openUrl(/\.(html|css|js|json|txt)$/.test(node.name) ? REPO + path : "/" + path.replace(/^public\//, ""));
     });
   }
 }
@@ -268,6 +303,7 @@ const COMMANDS = {
   ls: "show the folders of the site",
   diceroll: "roll a dice of D&D, a number between 1 and 20",
   credits: "show the credits of the project",
+  work: "list my works, or jump to one: work dimanet",
   clear: "clear the terminal",
 };
 
@@ -302,6 +338,14 @@ function makeTerminal(term) {
     history.push(cmd); hIdx = history.length;
     // quello che scrive il visitatore finisce solo in nodi di testo: niente HTML iniettabile
     print(el("div", { class: "echo" }, promptLine(theme), el("div", {}, "~ ", cmd)));
+    const [name, ...args] = cmd.split(/\s+/);
+    if (name === "work" && args.length) {
+      const want = args.join(" ").toLowerCase();
+      const i = WORKS.findIndex(w => w.title.toLowerCase().startsWith(want));
+      if (i >= 0) { goToWork(i); print(el("div", { class: "block" }, `➔ opening ${WORKS[i].title}`)); }
+      else print(el("div", { class: "block" }, el("span", { class: "err" }, "Error:"), ` no work called "${want}". Type `, el("span", { class: "k" }, "work"), " to see them."));
+      return;
+    }
     switch (cmd) {
       case "help":
         print(el("div", { class: "block" }, el("div", { class: "title" }, "Available commands:"),
@@ -342,11 +386,19 @@ function makeTerminal(term) {
       case "clear":
         out.replaceChildren();
         break;
+      case "work":
+        print(el("div", { class: "block ls" }, WORKS.map((w, i) => el("button", { class: "dir", onclick: () => goToWork(i) }, w.title.toLowerCase()))));
+        break;
       default:
         print(el("div", { class: "block" }, el("span", { class: "err" }, "Error:"), ` Command not found: "${cmd}"`,
           el("div", {}, "Type ", el("span", { class: "k" }, "help"), " to see all available commands.")));
     }
   });
+  return {
+    run: cmd => { input.value = cmd; form.requestSubmit(); },
+    clear: () => out.replaceChildren(),
+    focus: () => { term.scrollIntoView({ block: "nearest" }); input.focus({ preventScroll: true }); },
+  };
 }
 
 startVSCode();
