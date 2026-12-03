@@ -1,6 +1,6 @@
 # Dima Portfolio - Interactive Developer Portfolio
 
-A portfolio that looks like VS Code: explorer, tabs, `Ctrl+P` and a small terminal (`help`, `neofetch`, `open <file>`).
+A portfolio that looks like VS Code. Everything that looks clickable does something: menus, tabs, explorer, and two small terminals (`help`, `work dimanet`, `neofetch`, arrow keys for history, Tab to complete).
 
 **Live:** https://dima-portfolio.vercel.app/
 
